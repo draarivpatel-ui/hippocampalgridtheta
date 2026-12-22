@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>HippocampalGridTheta</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-lockup">
+      <h1>HippocampalGridTheta</h1>
+    </div>
+    <div class="header-actions" aria-label="Application actions">
+      <span class="status-pill" id="offlineState">offline cache pending</span>
+      <button class="button ghost" id="themeToggle" type="button" aria-pressed="true">dark theme</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="controls-panel" aria-labelledby="controlsTitle">
+      <div class="section-heading">
+        <h2 id="controlsTitle">Simulation controls</h2>
+        <output class="heading-metric" id="simulationStatus">ready</output>
+      </div>
+      <div class="control-grid">
+        <label class="control-field wide" for="presetSelect">
+          <span>Preset</span>
+          <select id="presetSelect"></select>
+        </label>
+        <label class="control-field" for="gridSpacingInput">
+          <span>Grid spacing</span>
+          <span class="range-row"><input id="gridSpacingInput" type="range" min="0.35" max="2.5" step="0.01"><output id="gridSpacingValue"></output></span>
+        </label>
+        <label class="control-field" for="orientationInput">
+          <span>Orientation</span>
+          <span class="range-row"><input id="orientationInput" type="range" min="-60" max="60" step="0.5"><output id="orientationValue"></output></span>
+        </label>
+        <label class="control-field" for="noiseInput">
+          <span>Velocity noise</span>
+          <span class="range-row"><input id="noiseInput" type="range" min="0" max="0.3" step="0.005"><output id="noiseValue"></output></span>
+        </label>
+        <label class="toggle-field" for="landmarkResetInput">
+          <input id="landmarkResetInput" type="checkbox">
+          <span>Border-cell landmark reset</span>
+        </label>
+      </div>
+      <div class="playback-panel" aria-label="Trajectory playback">
+        <button class="button primary" id="playPauseButton" type="button">play</button>
+        <label class="scrubber-field" for="playbackInput">
+          <span>Trajectory time</span>
+          <input id="playbackInput" type="range" min="0" step="0.05" value="0">
+        </label>
+        <output class="time-output" id="playbackValue">0.00 s</output>
+      </div>
+      <div class="export-panel" aria-label="Workspace and export actions">
+        <button class="button" id="exportJsonButton" type="button">export JSON</button>
+        <label class="button file-button" for="importJsonInput">import JSON</label>
+        <input id="importJsonInput" class="visually-hidden" type="file" accept="application/json,.json">
+        <button class="button" id="exportSpikesButton" type="button">spikes CSV</button>
+        <button class="button" id="exportTrajectoryButton" type="button">trajectory CSV</button>
+        <button class="button" id="exportMarkdownButton" type="button">lab sheet</button>
+      </div>
+    </section>
+
+    <section class="metric-strip" aria-label="Simulation metrics">
+      <article class="metric-card"><span class="metric-label">gridness</span><strong id="gridnessMetric">0</strong></article>
+      <article class="metric-card"><span class="metric-label">precession slope</span><strong id="slopeMetric">0</strong></article>
+      <article class="metric-card"><span class="metric-label">spikes</span><strong id="spikeMetric">0</strong></article>
+      <article class="metric-card"><span class="metric-label">border resets</span><strong id="resetMetric">0</strong></article>
+      <article class="metric-card"><span class="metric-label">decoding error</span><strong id="decodeMetric">0</strong></article>
+    </section>
+
+    <section class="canvas-grid" aria-label="Neural analysis canvases">
+      <article class="panel arena-panel">
+        <div class="section-heading">
+          <h2>Open-field arena</h2>
+          <output class="heading-metric" id="arenaReadout"></output>
+        </div>
+        <div class="canvas-frame tall"><canvas id="arenaCanvas" aria-label="Arena trajectory, spikes, and firing rate heatmap"></canvas></div>
+      </article>
+      <article class="panel">
+        <div class="section-heading">
+          <h2>Spatial autocorrelogram</h2>
+          <output class="heading-metric" id="gridnessReadout"></output>
+        </div>
+        <div class="canvas-frame"><canvas id="autocorrCanvas" aria-label="Two dimensional Pearson spatial autocorrelogram"></canvas></div>
+      </article>
+      <article class="panel wide-panel">
+        <div class="section-heading">
+          <h2>VCO theta membrane and phase precession</h2>
+          <output class="heading-metric" id="phaseReadout"></output>
+        </div>
+        <div class="canvas-frame wide"><canvas id="phaseCanvas" aria-label="Theta membrane potential and phase precession scatter plot"></canvas></div>
+      </article>
+    </section>
+  </main>
+
+  <noscript>HippocampalGridTheta requires JavaScript for its local computational engine.</noscript>
+  <script src="src/hippocampalgridtheta_engine.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "hippocampalgridtheta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline computational neuroscience studio for grid cell oscillatory interference, theta phase precession, and path integration reset.",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/hippocampalgridtheta.test.mjs",
+    "icons": "node scripts/generate_icons.mjs"
+  },
+  "keywords": [
+    "computational-neuroscience",
+    "grid-cells",
+    "theta",
+    "offline-first"
+  ],
+  "license": "UNLICENSED"
+}
